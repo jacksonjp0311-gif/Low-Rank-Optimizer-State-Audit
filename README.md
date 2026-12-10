@@ -1,7 +1,7 @@
 # The Limits of Low-Rank Optimizer State
 
 **APOLLO Scaling, Information Loss, and Sampled-Moment Estimation**  
-Version 1.0.0 · James Paul Jackson
+Version 1.1.0 · James Paul Jackson
 
 [![Status](https://img.shields.io/badge/status-audit%20complete-orange)](https://github.com/jacksonjp0311-gif/Low-Rank-Optimizer-State-Audit)
 [![License](https://img.shields.io/badge/license-MIT-black)](LICENSE)
@@ -16,7 +16,7 @@ The published scaling bound (Theorem A.4 / Eq. 9) does not hold under the condit
 
 | Claim | Verdict | Evidence |
 |-------|---------|----------|
-| Published scaling bound holds under stated conditions | **FAIL** | Explicit counterexample, ratio ≈ 22.73 > 2.45 |
+| Published scaling bound holds under stated conditions | **FAIL** | Explicit counterexample (ratio ≈ 22.73) and analytical probability bound (≥ 96.24 % failure) |
 | Channel-mean variance surrogate matches elementwise Adam | **FAIL** | Correction factor \(C(M,V)\) unbounded under heterogeneity |
 | Fixed-rank projection preserves full Adam update magnitude | **FAIL** | Kernel construction; indistinguishable projected histories, arbitrary full-space divergence |
 | Sampled-moment estimator unbiased for fixed independent histories | **HOLD** | Derived; not stress-tested under adaptive training |
@@ -43,6 +43,7 @@ The script is deterministic (seed 42). No external code is executed.
 
 - `scripts/phase1_counterexample.py` — deterministic verification
 - `results/phase1_counterexample_receipt.md` — measured values
+- `proofs/probability_bound.md` — analytical failure probability ≥ 96.24 % (no seed required)
 - `proofs/correction_factor.md` — exact correction \(C(M,V)\) and the missing homogeneity condition
 - `proofs/information_loss.md` — fixed-projection information-loss argument
 - `MANIFEST.sha256` — file hashes
